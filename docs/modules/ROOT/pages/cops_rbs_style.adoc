@@ -220,6 +220,40 @@ def foo: (instance) -> instance
 def foo: (self) -> self
 ----
 
+[#rbsstylenumberedargname]
+== RBS/Style/NumberedArgName
+
+|===
+| Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
+
+| Enabled
+| Yes
+| Always
+| 2.3.0
+| -
+|===
+
+Parameter names like `arg0` or `arg1` are not informative enough.
+Find a good name from documents or arglists.
+If you cannot find one, just delete the name of the parameter.
+
+The autocorrection deletes the name.
+
+[#examples-rbsstylenumberedargname]
+=== Examples
+
+[source,rbs]
+----
+# bad
+def send: (interned arg0, *untyped arg1) -> untyped
+
+# good
+def send: (interned name, *untyped args) -> untyped
+
+# good
+def send: (interned, *untyped) -> untyped
+----
+
 [#rbsstyleoptionalnil]
 == RBS/Style/OptionalNil
 
