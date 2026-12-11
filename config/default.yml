@@ -211,6 +211,11 @@ RBS/Style/InstanceWithInstance:
   Description: 'Check `instance` with instance context'
   Enabled: true
 
+RBS/Style/MeaninglessParameterName:
+  Description: 'Stop using parameter names like `arg0`'
+  Enabled: pending
+  VersionAdded: '2.3.0'
+
 RBS/Style/OptionalNil:
   Description: 'Use nil instead of nil?'
   Enabled: true
