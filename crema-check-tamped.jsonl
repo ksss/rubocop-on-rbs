@@ -5,8 +5,6 @@
 {"file":"lib/rubocop/cop/rbs/layout/empty_line_between_declarations.rb","code":"Crema::NonExhaustiveCase","fingerprint":"0562ffef314a415a"}
 {"file":"lib/rubocop/cop/rbs/layout/empty_line_between_declarations.rb","code":"Crema::NonExhaustiveCase","fingerprint":"1a62745fd79db0a7"}
 {"file":"lib/rubocop/cop/rbs/layout/empty_line_between_declarations.rb","code":"Crema::NonExhaustiveCase","fingerprint":"79966ef1eaf6b363"}
-{"file":"lib/rubocop/cop/rbs/layout/empty_lines_around_access_modifier.rb","code":"Ruby::NoMethod","fingerprint":"46ef30bff008a21d"}
-{"file":"lib/rubocop/cop/rbs/layout/empty_lines_around_access_modifier.rb","code":"Ruby::NoMethod","fingerprint":"6d583428ed8f8bac"}
 {"file":"lib/rubocop/cop/rbs/layout/empty_lines_around_access_modifier.rb","code":"Ruby::UnknownInstanceVariable","fingerprint":"0eb1953a4434c9f5"}
 {"file":"lib/rubocop/cop/rbs/layout/empty_lines_around_access_modifier.rb","code":"Ruby::UnknownInstanceVariable","fingerprint":"5da299410e37c53e"}
 {"file":"lib/rubocop/cop/rbs/layout/empty_lines_around_body.rb","code":"Ruby::UnknownConstant","fingerprint":"ab5c18a6dd27dd98"}
@@ -18,7 +16,6 @@
 {"file":"lib/rubocop/cop/rbs/lint/top_level_interface.rb","code":"Ruby::UnknownInstanceVariable","fingerprint":"ff718bb0b47a54a9"}
 {"file":"lib/rubocop/cop/rbs/lint/top_level_type_alias.rb","code":"Ruby::UnknownInstanceVariable","fingerprint":"1df2104988a3b5aa"}
 {"file":"lib/rubocop/cop/rbs/lint/top_level_type_alias.rb","code":"Ruby::UnknownInstanceVariable","fingerprint":"70a42a758e180d94"}
-{"file":"lib/rubocop/cop/rbs/lint/unused_type_alias_type_params.rb","code":"Ruby::BlockBodyTypeMismatch","fingerprint":"7b7bce93f187511b"}
 {"file":"lib/rubocop/cop/rbs/lint/unused_type_alias_type_params.rb","code":"Ruby::FallbackAny","fingerprint":"1107590b2f27e22f"}
 {"file":"lib/rubocop/cop/rbs/lint/unused_type_alias_type_params.rb","code":"Ruby::UnexpectedYield","fingerprint":"c768c6c9a9139b26"}
 {"file":"lib/rubocop/cop/rbs/lint/useless_access_modifier.rb","code":"Crema::NonExhaustiveCase","fingerprint":"8f7e56a326176fb1"}
@@ -44,7 +41,6 @@
 {"file":"lib/rubocop/cop/rbs/mixin/rest_keyword_hash.rb","code":"Ruby::ArgumentTypeMismatch","fingerprint":"85b86e04f11f0786"}
 {"file":"lib/rubocop/cop/rbs/mixin/true_false.rb","code":"Crema::NonExhaustiveCase","fingerprint":"283621a1b6d6b722"}
 {"file":"lib/rubocop/cop/rbs/mixin/true_false.rb","code":"Crema::NonExhaustiveCase","fingerprint":"90da1957346ae1cd"}
-{"file":"lib/rubocop/cop/rbs/mixin/unused_overload_type_params.rb","code":"Ruby::BlockBodyTypeMismatch","fingerprint":"7099c9c251a6b205"}
 {"file":"lib/rubocop/cop/rbs_inline/style/redundant_parentheses.rb","code":"Crema::NonExhaustiveCase","fingerprint":"6ebef7e1e621236c"}
 {"file":"lib/rubocop/cop/rbs_inline/style/redundant_parentheses.rb","code":"Crema::NonExhaustiveCase","fingerprint":"863649b004f55309"}
 {"file":"lib/rubocop/cop/rbs_inline/style/redundant_parentheses.rb","code":"Crema::NonExhaustiveCase","fingerprint":"e39f5bb681f826cb"}
