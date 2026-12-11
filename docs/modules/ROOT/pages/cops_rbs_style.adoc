@@ -226,7 +226,7 @@ def foo: (self) -> self
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
-| Pending
+| Enabled
 | Yes
 | Always
 | 2.3.0

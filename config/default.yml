@@ -213,7 +213,7 @@ RBS/Style/InstanceWithInstance:
 
 RBS/Style/MeaninglessParameterName:
   Description: 'Stop using parameter names like `arg0`'
-  Enabled: pending
+  Enabled: true
   VersionAdded: '2.3.0'
 
 RBS/Style/OptionalNil:
