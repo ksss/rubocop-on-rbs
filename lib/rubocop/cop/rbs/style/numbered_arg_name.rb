@@ -20,7 +20,7 @@ module RuboCop
         #   # good
         #   def send: (interned, *untyped) -> untyped
         #
-        class MeaninglessParameterName < RuboCop::RBS::CopBase
+        class NumberedArgName < RuboCop::RBS::CopBase
           extend AutoCorrector
 
           MSG = 'Stop using parameter names like `%<name>s`.'

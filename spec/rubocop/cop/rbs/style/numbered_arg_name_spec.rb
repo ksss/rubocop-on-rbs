@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 
-RSpec.describe RuboCop::Cop::RBS::Style::MeaninglessParameterName, :config do
+RSpec.describe RuboCop::Cop::RBS::Style::NumberedArgName, :config do
   it 'registers an offense for every kind of method parameter' do
     expect_offense(<<~RBS)
       class Foo

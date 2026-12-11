@@ -220,8 +220,8 @@ def foo: (instance) -> instance
 def foo: (self) -> self
 ----
 
-[#rbsstylemeaninglessparametername]
-== RBS/Style/MeaninglessParameterName
+[#rbsstylenumberedargname]
+== RBS/Style/NumberedArgName
 
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
@@ -239,7 +239,7 @@ If you cannot find one, just delete the name of the parameter.
 
 The autocorrection deletes the name.
 
-[#examples-rbsstylemeaninglessparametername]
+[#examples-rbsstylenumberedargname]
 === Examples
 
 [source,rbs]

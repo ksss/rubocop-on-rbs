@@ -211,7 +211,7 @@ RBS/Style/InstanceWithInstance:
   Description: 'Check `instance` with instance context'
   Enabled: true
 
-RBS/Style/MeaninglessParameterName:
+RBS/Style/NumberedArgName:
   Description: 'Stop using parameter names like `arg0`'
   Enabled: true
   VersionAdded: '2.3.0'
