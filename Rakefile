@@ -38,40 +38,26 @@ YARD::Rake::YardocTask.new(:yard_for_generate_documentation) do |task|
   task.options = ['--no-output']
 end
 
-CREMA_BASELINE = 'crema-check-tamped.jsonl'
-
+# The baseline file is configured by `baseline` in crema.toml.
 namespace :crema do
-  # crema exits 1 when any diagnostic exists, which is expected here.
-  def crema_tamped_diagnostics
-    require 'open3'
-    out, _status = Open3.capture2('crema', 'check', '--tamp')
-    out.lines(chomp: true)
-  rescue Errno::ENOENT
-    abort 'crema is not installed. See https://github.com/ksss/crema'
+  def crema(*args)
+    sh('crema', 'check', *args) do |ok, status|
+      next if ok
+
+      abort 'crema is not installed. See https://github.com/ksss/crema' if status.exitstatus == 127
+
+      abort "crema check failed (exit #{status.exitstatus})"
+    end
   end
 
-  desc 'Update crema tamped jsonl'
-  task :tamping do
-    File.write(CREMA_BASELINE, crema_tamped_diagnostics.join("\n") + "\n")
+  desc 'Update the crema baseline'
+  task :update_baseline do
+    crema('--update-baseline')
   end
 
   desc 'Check crema diagnostics do not increase against the baseline'
   task :check do
-    before = File.readlines(CREMA_BASELINE, chomp: true)
-    after = crema_tamped_diagnostics
-    removed = before - after
-    added = after - before
-
-    unless removed.empty?
-      warn "crema diagnostics resolved. Run 'rake crema:tamping' and commit #{CREMA_BASELINE} to update the baseline."
-      warn removed
-    end
-    unless added.empty?
-      warn "New crema diagnostics found. Fix them, or run 'rake crema:tamping' and commit #{CREMA_BASELINE}."
-      warn added
-      abort
-    end
-    puts 'crema diagnostics OK'
+    crema
   end
 end
 
