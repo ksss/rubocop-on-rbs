@@ -5,17 +5,10 @@
 {"file":"lib/rubocop/cop/rbs/layout/empty_line_between_declarations.rb","code":"Crema::NonExhaustiveCase","fingerprint":"0562ffef314a415a"}
 {"file":"lib/rubocop/cop/rbs/layout/empty_line_between_declarations.rb","code":"Crema::NonExhaustiveCase","fingerprint":"1a62745fd79db0a7"}
 {"file":"lib/rubocop/cop/rbs/layout/empty_line_between_declarations.rb","code":"Crema::NonExhaustiveCase","fingerprint":"79966ef1eaf6b363"}
-{"file":"lib/rubocop/cop/rbs/layout/empty_lines_around_access_modifier.rb","code":"Ruby::UnknownInstanceVariable","fingerprint":"0eb1953a4434c9f5"}
-{"file":"lib/rubocop/cop/rbs/layout/empty_lines_around_access_modifier.rb","code":"Ruby::UnknownInstanceVariable","fingerprint":"5da299410e37c53e"}
 {"file":"lib/rubocop/cop/rbs/layout/empty_lines_around_body.rb","code":"Ruby::UnknownConstant","fingerprint":"ab5c18a6dd27dd98"}
-{"file":"lib/rubocop/cop/rbs/layout/indentation_width.rb","code":"Ruby::UnknownInstanceVariable","fingerprint":"0c63ebf582b071e6"}
 {"file":"lib/rubocop/cop/rbs/layout/space_around_braces.rb","code":"Crema::NonExhaustiveCase","fingerprint":"1ec56ae35112e28b"}
 {"file":"lib/rubocop/cop/rbs/layout/space_around_operators.rb","code":"Crema::NonExhaustiveCase","fingerprint":"83558d74cf89eb97"}
 {"file":"lib/rubocop/cop/rbs/lint/ambiguous_operator_precedence.rb","code":"Crema::NonExhaustiveCase","fingerprint":"e350cec5d26814ba"}
-{"file":"lib/rubocop/cop/rbs/lint/top_level_interface.rb","code":"Ruby::UnknownInstanceVariable","fingerprint":"fa6a0820c3a32dc2"}
-{"file":"lib/rubocop/cop/rbs/lint/top_level_interface.rb","code":"Ruby::UnknownInstanceVariable","fingerprint":"ff718bb0b47a54a9"}
-{"file":"lib/rubocop/cop/rbs/lint/top_level_type_alias.rb","code":"Ruby::UnknownInstanceVariable","fingerprint":"1df2104988a3b5aa"}
-{"file":"lib/rubocop/cop/rbs/lint/top_level_type_alias.rb","code":"Ruby::UnknownInstanceVariable","fingerprint":"70a42a758e180d94"}
 {"file":"lib/rubocop/cop/rbs/lint/unused_type_alias_type_params.rb","code":"Ruby::FallbackAny","fingerprint":"1107590b2f27e22f"}
 {"file":"lib/rubocop/cop/rbs/lint/unused_type_alias_type_params.rb","code":"Ruby::UnexpectedYield","fingerprint":"c768c6c9a9139b26"}
 {"file":"lib/rubocop/cop/rbs/lint/useless_access_modifier.rb","code":"Crema::NonExhaustiveCase","fingerprint":"8f7e56a326176fb1"}
@@ -23,10 +16,6 @@
 {"file":"lib/rubocop/cop/rbs/lint/useless_access_modifier.rb","code":"Ruby::ArgumentTypeMismatch","fingerprint":"1beace442f32d9ce"}
 {"file":"lib/rubocop/cop/rbs/mixin/classic_type.rb","code":"Crema::NonExhaustiveCase","fingerprint":"552dba25fcb67b84"}
 {"file":"lib/rubocop/cop/rbs/mixin/duplicated_type.rb","code":"Crema::NonExhaustiveCase","fingerprint":"362684051e8bcb41"}
-{"file":"lib/rubocop/cop/rbs/mixin/empty_argument.rb","code":"Ruby::UnknownInstanceVariable","fingerprint":"172a96fa11028404"}
-{"file":"lib/rubocop/cop/rbs/mixin/empty_argument.rb","code":"Ruby::UnknownInstanceVariable","fingerprint":"89b0b66a4c587c35"}
-{"file":"lib/rubocop/cop/rbs/mixin/empty_argument.rb","code":"Ruby::UnknownInstanceVariable","fingerprint":"ada83799278a22af"}
-{"file":"lib/rubocop/cop/rbs/mixin/empty_argument.rb","code":"Ruby::UnknownInstanceVariable","fingerprint":"ecc6c1cdd3533e58"}
 {"file":"lib/rubocop/cop/rbs/mixin/instance_with_instance.rb","code":"Crema::NonExhaustiveCase","fingerprint":"feb15672029ca200"}
 {"file":"lib/rubocop/cop/rbs/mixin/literal_intersection.rb","code":"Crema::NonExhaustiveCase","fingerprint":"3561f3001c5bf9d2"}
 {"file":"lib/rubocop/cop/rbs/mixin/literal_intersection.rb","code":"Ruby::ArgumentTypeMismatch","fingerprint":"26a8c1a3395c7918"}
@@ -46,6 +35,5 @@
 {"file":"lib/rubocop/cop/rbs_inline/style/redundant_parentheses.rb","code":"Crema::NonExhaustiveCase","fingerprint":"e39f5bb681f826cb"}
 {"file":"lib/rubocop/rbs/cop_base.rb","code":"Crema::NonExhaustiveCase","fingerprint":"ddf3cac1a42b7654"}
 {"file":"lib/rubocop/rbs/cop_base.rb","code":"Ruby::UnexpectedPositionalArgument","fingerprint":"23bf1e74af843feb"}
-{"file":"lib/rubocop/rbs/cop_base.rb","code":"Ruby::UnknownInstanceVariable","fingerprint":"d7c1ca68aaf0a658"}
 {"file":"lib/rubocop/rbs/cop_base.rb","code":"Ruby::UnresolvedOverloading","fingerprint":"3d0a0816ec06e908"}
 {"file":"lib/rubocop/rbs_inline/cop_base.rb","code":"Crema::NonExhaustiveCase","fingerprint":"d7d72e9255048ccd"}

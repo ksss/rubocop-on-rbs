@@ -24,6 +24,9 @@ module RuboCop
         #   end
         #
         class EmptyLinesAroundAccessModifier < RuboCop::RBS::CopBase
+          # @rbs @class_or_module_def_first_line: Integer?
+          # @rbs @class_or_module_def_last_line: Integer?
+
           extend AutoCorrector
 
           MSG = 'Keep a blank line before and after `<%<kind>s>`.'
@@ -90,15 +93,15 @@ module RuboCop
           end
 
           def class_def?(line)
-            return false unless @class_or_module_def_first_line
+            def_line = @class_or_module_def_first_line or return false
 
-            line == @class_or_module_def_first_line + 1
+            line == def_line + 1
           end
 
           def body_end?(line)
-            return false unless @class_or_module_def_last_line
+            def_line = @class_or_module_def_last_line or return false
 
-            line == @class_or_module_def_last_line - 1
+            line == def_line - 1
           end
         end
       end

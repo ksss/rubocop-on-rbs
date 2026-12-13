@@ -9,6 +9,11 @@ module RuboCop
         # @rbs module-self: RuboCop::RBS::CopHelper
         module EmptyArgument
           class MethodTypeChecker
+            # @rbs @base_type: ::RBS::MethodType | ::RBS::Types::t
+            # @rbs @base: Integer
+            # @rbs @tokens: ::Array[::RBS::Parser::Token]
+            # @rbs @block: ^(Integer, Integer) -> void
+
             include RuboCop::RBS::OnTypeHelper
 
             def initialize(base_type: nil, &block)
@@ -20,7 +25,7 @@ module RuboCop
 
             def check
               check_method_argument
-              if @base_type.block
+              if method_type.block
                 check_block_argument
               end
               @base_type.each_type do |type|
@@ -30,11 +35,13 @@ module RuboCop
 
             # [T] () -> void
             def check_method_argument
-              if @base_type.type_params.empty?
+              type_params = method_type.type_params
+              if type_params.empty?
                 will_lparen_token = @tokens[0]
               else
+                last_param_loc = type_params.last&.location or raise
                 rbracket_index = @tokens.index do |token|
-                  token.location.start_pos + @base >= @base_type.type_params.last.location.end_pos
+                  token.location.start_pos + @base >= last_param_loc.end_pos
                 end or raise
                 raise unless @tokens[rbracket_index].type == :pRBRACKET
 
@@ -51,11 +58,13 @@ module RuboCop
 
             # { () [self: instance] -> void } -> void
             def check_block_argument
-              return unless @base_type.block
-              return unless @base_type.block.type.each_param.first.nil?
+              block = method_type.block or return
+              return unless block.type.each_param.first.nil?
 
-              if @base_type.block.self_type
-                self_type_index = bsearch_token_index(@base_type.block.self_type.location.start_pos)
+              self_type = block.self_type
+              if self_type
+                self_type_loc = self_type.location or raise
+                self_type_index = bsearch_token_index(self_type_loc.start_pos)
                 # ) [self:
                 # ^ ^^   ^ => pRPAREN, pLBRACKET, kSELF, pCOLON
                 rparen = @tokens[self_type_index - 4]
@@ -98,7 +107,8 @@ module RuboCop
                   rparen = @tokens[self_type_index - 4]
                   after_rparen = @tokens[self_type_index - 3]
                 else
-                  block_arrow_index = @tokens[proc_start_index...proc_end_index].find_index { |t|
+                  proc_tokens = @tokens[proc_start_index...proc_end_index] or raise
+                  block_arrow_index = proc_tokens.find_index { |t|
                     t.type == :pARROW
                   } or raise
                   block_arrow_index += proc_start_index
@@ -116,6 +126,14 @@ module RuboCop
             end
 
             private
+
+            #: () -> ::RBS::MethodType
+            def method_type
+              base_type = @base_type
+              raise unless base_type.is_a?(::RBS::MethodType)
+
+              base_type
+            end
 
             def bsearch_token_index(pos)
               @tokens.bsearch_index do |token|

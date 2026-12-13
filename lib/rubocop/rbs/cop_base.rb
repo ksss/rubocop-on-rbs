@@ -4,6 +4,8 @@ module RuboCop
   module RBS
     # Base class for cops that operate on RBS signatures.
     class CopBase < RuboCop::Cop::Base
+      # @rbs @current_corrector: RuboCop::Cop::Corrector?
+
       include RuboCop::RBS::CopHelper
 
       attr_reader :processed_rbs_source #: RuboCop::RBS::ProcessedRBSSource
