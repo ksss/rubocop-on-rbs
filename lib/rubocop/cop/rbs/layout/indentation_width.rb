@@ -29,6 +29,8 @@ module RuboCop
         #   end
         #
         class IndentationWidth < RuboCop::RBS::CopBase
+          # @rbs @first_char_columns: ::Array[Integer]
+
           extend AutoCorrector
 
           def on_rbs_new_investigation
