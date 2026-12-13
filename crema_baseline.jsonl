@@ -48,5 +48,4 @@
 {"file":"lib/rubocop/rbs/cop_base.rb","code":"Ruby::UnexpectedPositionalArgument","fingerprint":"23bf1e74af843feb"}
 {"file":"lib/rubocop/rbs/cop_base.rb","code":"Ruby::UnknownInstanceVariable","fingerprint":"d7c1ca68aaf0a658"}
 {"file":"lib/rubocop/rbs/cop_base.rb","code":"Ruby::UnresolvedOverloading","fingerprint":"3d0a0816ec06e908"}
-{"file":"lib/rubocop/rbs/plugin.rb","code":"Ruby::ArgumentTypeMismatch","fingerprint":"1c58dff7ac69dfd2"}
 {"file":"lib/rubocop/rbs_inline/cop_base.rb","code":"Crema::NonExhaustiveCase","fingerprint":"d7d72e9255048ccd"}

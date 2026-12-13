@@ -1,3 +1,4 @@
 check = ["lib"]
 inline = true
 sig = ["sig"]
+baseline = true
