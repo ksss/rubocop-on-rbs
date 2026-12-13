@@ -43,6 +43,7 @@ namespace :crema do
   def crema(*args)
     sh('crema', 'check', *args) do |ok, status|
       next if ok
+
       abort 'crema is not installed. See https://github.com/ksss/crema' if status.exitstatus == 127
 
       abort "crema check failed (exit #{status.exitstatus})"
