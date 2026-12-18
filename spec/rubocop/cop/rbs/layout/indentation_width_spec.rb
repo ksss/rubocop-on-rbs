@@ -108,6 +108,25 @@ RSpec.describe RuboCop::Cop::RBS::Layout::IndentationWidth, :config do
     RBS
   end
 
+  it 'registers an offense after non-ASCII characters' do
+    expect_offense(<<~RBS)
+      # 日本語のコメント
+      class Foo
+        # ✓
+         def foo: () -> void
+      ^^^ Use 2 (not 3) spaces for indentation.
+      end
+    RBS
+
+    expect_correction(<<~RBS)
+      # 日本語のコメント
+      class Foo
+        # ✓
+        def foo: () -> void
+      end
+    RBS
+  end
+
   context 'when Width is 4' do
     let(:cop_config) { { 'Width' => 4 } }
 
