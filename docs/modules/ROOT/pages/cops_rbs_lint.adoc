@@ -161,6 +161,43 @@ def foo: () -> void
        | () -> top
 ----
 
+[#rbslintduplicateparametername]
+== RBS/Lint/DuplicateParameterName
+
+|===
+| Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
+
+| Enabled
+| Yes
+| No
+| 2.3.0
+| -
+|===
+
+Checks for parameters with the same name in a function type.
+
+RBS accepts duplicated positional parameter names, but it is
+likely a typo of another name.
+Keyword keys are not compared, because `(String path, ?path: String)`
+is a common way to accept a value either positionally or by keyword.
+Names starting with `_` are allowed to be duplicated, as in Ruby.
+Rename it to the name you meant.
+
+[#examples-rbslintduplicateparametername]
+=== Examples
+
+[#default-rbslintduplicateparametername]
+==== default
+
+[source,rbs]
+----
+# bad
+def foo: (Integer data, String data) -> void
+
+# good
+def foo: (Integer key, String value) -> void
+----
+
 [#rbslintimplicitlyreturnsnil]
 == RBS/Lint/ImplicitlyReturnsNil
 

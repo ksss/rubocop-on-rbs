@@ -4,6 +4,8 @@
   * It replaces the `rbs.no_arg` rule of goodcheck, removed in https://github.com/ruby/rbs/pull/3344
 * Add `RBS/Lint/ConfusingOptionalSymbol` and `RBSInline/Lint/ConfusingOptionalSymbol` by @ksss in https://github.com/ksss/rubocop-on-rbs/pull/174
   * `:sym ?` is hard to tell from a typo of `:sym?`. It asks you to check which one you meant, and suggests `:sym | nil` for the optional type.
+* Add `RBS/Lint/DuplicateParameterName` and `RBSInline/Lint/DuplicateParameterName` by @ksss
+  * `(Integer data, String data)` is likely a typo of another name.
 
 ## [2.2.0] - 2026-09-28
 
