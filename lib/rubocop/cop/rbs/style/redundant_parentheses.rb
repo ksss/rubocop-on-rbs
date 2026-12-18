@@ -25,9 +25,9 @@ module RuboCop
 
           def on_rbs_def(decl)
             location = decl.location or return
-            tokens = tokenize(location.source)
+            tokens, base = tokens_with_base(location)
             decl.overloads.each do |overload|
-              check_method_type(overload.method_type, tokens:, base: location.start_pos)
+              check_method_type(overload.method_type, tokens:, base:)
             end
           end
 
