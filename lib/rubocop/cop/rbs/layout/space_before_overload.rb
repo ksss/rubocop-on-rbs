@@ -17,6 +17,8 @@ module RuboCop
 
           MSG = 'Use one space before overload.'
 
+          SEPARATOR_TYPES = { ':' => :pCOLON, '|' => :pBAR }.freeze
+
           # @rbs decl: ::RBS::AST::Members::MethodDefinition
           def on_rbs_def(decl)
             decl.overloads.each_with_index do |overload, i|
@@ -37,13 +39,13 @@ module RuboCop
 
           # @rbs loc: ::RBS::Location[bot, bot]
           def check(loc, overload_char)
-            source = processed_source.raw_source
+            tokens = processed_rbs_source.tokens
+            type = SEPARATOR_TYPES.fetch(overload_char)
+            index = processed_rbs_source.token_index(loc.start_pos) or return
+            char_index = (index - 1).downto(0).find { |i| tokens[i].type == type } or return
+            char_start_pos = tokens[char_index].location.start_pos
 
-            char_start_pos = source.rindex(overload_char, loc.start_pos)
-            return unless char_start_pos
-
-            word_after_char_pos = source.index(/[^\s]/, char_start_pos + 1)
-            return unless word_after_char_pos
+            word_after_char_pos = start_pos_after(tokens, char_index) or return
 
             if char_start_pos + 2 != word_after_char_pos
               char = range_between(char_start_pos, char_start_pos + 1)
@@ -52,6 +54,19 @@ module RuboCop
                 corrector.replace(range, ' ')
               end
             end
+          end
+
+          # Start position of the first non-whitespace character after `tokens[index]`.
+          #: (Array[::RBS::Parser::Token] tokens, Integer index) -> Integer?
+          def start_pos_after(tokens, index)
+            ((index + 1)...tokens.length).each do |i|
+              token = tokens[i]
+              next if token.type == :tTRIVIA
+              return nil if token.type == :pEOF
+
+              return token.location.start_pos
+            end
+            nil
           end
         end
       end

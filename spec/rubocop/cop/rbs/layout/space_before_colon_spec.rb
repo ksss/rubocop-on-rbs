@@ -28,4 +28,42 @@ RSpec.describe RuboCop::Cop::RBS::Layout::SpaceBeforeColon, :config do
       end
     RBS
   end
+
+  it 'registers an offense after non-ASCII characters' do
+    expect_offense(<<~RBS)
+      # こんにちは
+      class Foo
+        # é
+        def foo : () -> "✓"
+                ^ Avoid using spaces before `:`.
+        def bar
+          : %a{x} () -> void
+          ^ Avoid using spaces before `:`.
+      end
+    RBS
+
+    expect_correction(<<~RBS)
+      # こんにちは
+      class Foo
+        # é
+        def foo: () -> "✓"
+        def bar: %a{x} () -> void
+      end
+    RBS
+  end
+
+  it 'ignores a colon inside a quoted method name' do
+    expect_offense(<<~RBS)
+      class Foo
+        def `a:b` : () -> void
+                  ^ Avoid using spaces before `:`.
+      end
+    RBS
+
+    expect_correction(<<~RBS)
+      class Foo
+        def `a:b`: () -> void
+      end
+    RBS
+  end
 end

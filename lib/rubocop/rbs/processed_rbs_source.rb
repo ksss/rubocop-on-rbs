@@ -31,6 +31,14 @@ module RuboCop
       def tokens
         @tokens ||= ::RBS::Parser.lex(buffer).value
       end
+
+      # Index of the first token that starts at or after `pos` (a character offset).
+      # Use this instead of searching `raw_source` by character offset, which is slow
+      # when the source contains non-ASCII characters.
+      #: (Integer pos) -> Integer?
+      def token_index(pos)
+        tokens.bsearch_index { |token| token.location.start_pos >= pos }
+      end
     end
   end
 end
