@@ -17,6 +17,15 @@ module RuboCop
       def tokenize(source)
         ::RBS::Parser.lex(source).value.reject { |t| t.type == :tTRIVIA }
       end
+
+      # Non-trivia tokens covering `location`, and the base to add to their positions
+      # to get positions in the processed source.
+      # This lexes `location.source` again; `RuboCop::RBS::CopBase` overrides it to use
+      # the tokens of the whole file.
+      #: (::RBS::Location[untyped, untyped] location) -> [Array[::RBS::Parser::Token], Integer]
+      def tokens_with_base(location)
+        [tokenize(location.source), location.start_pos]
+      end
     end
   end
 end

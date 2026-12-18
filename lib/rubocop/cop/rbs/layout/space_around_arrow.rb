@@ -28,8 +28,7 @@ module RuboCop
           # @sig decl: ::RBS::AST::Members::MethodDefinition
           def on_rbs_def(decl)
             location = decl.location or return
-            base = location.start_pos
-            tokens = ::RBS::Parser.lex(location.source).value.reject { |t| t.type == :tTRIVIA }
+            tokens = processed_rbs_source.tokens_in(location)
             ([nil] + tokens).each_cons(3) do |before, token, after|
               next unless token&.type == :pARROW
 
@@ -40,20 +39,20 @@ module RuboCop
               if before && (before.location.end_pos + 1 != loc.start_pos)
                 next unless before.location.end_line == loc.start_line
 
-                arrow = location_to_range(loc).adjust(begin_pos: base, end_pos: base)
+                arrow = location_to_range(loc)
                 add_offense(arrow, message: MSG_BEFORE) do |corrector|
                   range = range_between(before.location.end_pos, loc.start_pos)
-                  corrector.replace(range.adjust(begin_pos: base, end_pos: base), ' ')
+                  corrector.replace(range, ' ')
                 end
               end
 
               if loc.end_pos + 1 != after.location.start_pos
                 next unless loc.end_line == after.location.start_line
 
-                arrow = location_to_range(loc).adjust(begin_pos: base, end_pos: base)
+                arrow = location_to_range(loc)
                 add_offense(arrow, message: MSG_AFTER) do |corrector|
                   range = range_between(loc.end_pos, after.location.start_pos)
-                  corrector.replace(range.adjust(begin_pos: base, end_pos: base), ' ')
+                  corrector.replace(range, ' ')
                 end
               end
             end

@@ -39,6 +39,18 @@ module RuboCop
       def token_index(pos)
         tokens.bsearch_index { |token| token.location.start_pos >= pos }
       end
+
+      # Non-trivia tokens inside `location`, followed by a `pEOF` token at its end:
+      # the same shape as lexing `location.source` alone, but with absolute positions
+      # and without lexing again.
+      #: (::RBS::Location[untyped, untyped] location) -> Array[::RBS::Parser::Token]
+      def tokens_in(location)
+        start_index = token_index(location.start_pos) || tokens.length
+        end_index = token_index(location.end_pos) || tokens.length
+        result = (tokens[start_index...end_index] || []).reject { |token| token.type == :tTRIVIA }
+        eof = ::RBS::Location.new(buffer, location.end_pos, location.end_pos)
+        result << ::RBS::Parser::Token.new(type: :pEOF, location: eof)
+      end
     end
   end
 end

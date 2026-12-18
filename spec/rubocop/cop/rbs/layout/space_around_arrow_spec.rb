@@ -112,4 +112,21 @@ RSpec.describe RuboCop::Cop::RBS::Layout::SpaceAroundArrow, :config do
       end
     RBS
   end
+
+  it 'registers an offense after non-ASCII characters' do
+    expect_offense(<<~RBS)
+      # こんにちは
+      class Foo
+        def foo: ("é")->  "✓"
+                      ^^ Use one space before `->`.
+      end
+    RBS
+
+    expect_correction(<<~RBS)
+      # こんにちは
+      class Foo
+        def foo: ("é") -> "✓"
+      end
+    RBS
+  end
 end

@@ -27,12 +27,13 @@ module RuboCop
 
           def on_rbs_def(decl)
             location = decl.location or return
-            base_pos = location.start_pos
-            base_col = location.start_column
             overload_starts = decl.overloads.filter_map { |overload| overload.method_type.location&.start_pos }
-            tokens = ::RBS::Parser.lex(location.source).value.reject { |t| t.type == :tTRIVIA }
-            colon_column = tokens.find { |t| t.type == :pCOLON }&.location&.start_column or return
-            first_colon_column = base_col + colon_column
+            tokens = processed_rbs_source.tokens_in(location)
+            colon = tokens.find { |t| t.type == :pCOLON } or return
+            first_colon_column = colon.location.start_column
+            # Kept from when the cop lexed `location.source` alone, where a colon on a later line
+            # of the def got the def's column added once more.
+            first_colon_column += location.start_column if colon.location.start_line != location.start_line
             ([nil] + tokens).each_cons(3) do |before, bar, after|
               next unless before
               next unless bar
@@ -43,13 +44,13 @@ module RuboCop
               next unless loc
 
               # pDOT3 is not included in decl.overloads
-              next unless overload_starts.include?(base_pos + after.location.start_pos) || after.type == :pDOT3
+              next unless overload_starts.include?(after.location.start_pos) || after.type == :pDOT3
 
               # () -> void | (Integer) -> void
               if before.location.end_line == bar.location.start_line
-                range = range_between(base_pos + bar.location.start_pos, base_pos + bar.location.end_pos)
+                range = location_to_range(bar.location)
                 add_offense(range, message: "Insert newline before `|`") do |corrector|
-                  space = range_between(base_pos + before.location.end_pos, base_pos + bar.location.start_pos)
+                  space = range_between(before.location.end_pos, bar.location.start_pos)
                   corrector.replace(space, "\n#{' ' * first_colon_column}")
                 end
               end
@@ -58,18 +59,17 @@ module RuboCop
               # |
               # (Integer) -> void
               if bar.location.end_line != after.location.start_line
-                range = range_between(base_pos + bar.location.start_pos, base_pos + bar.location.end_pos)
+                range = location_to_range(bar.location)
                 add_offense(range, message: "Remove newline after `|`") do |corrector|
-                  space = range_between(base_pos + bar.location.end_pos, base_pos + after.location.start_pos)
+                  space = range_between(bar.location.end_pos, after.location.start_pos)
                   corrector.replace(space, ' ')
                 end
               # : () -> void
               #   | (Integer) -> void
               elsif bar.location.start_column != first_colon_column
-                range = range_between(base_pos + bar.location.start_pos, base_pos + bar.location.end_pos)
+                range = location_to_range(bar.location)
                 add_offense(range, message: 'Indent the `|` to the first `:`') do |corrector|
-                  space = range_between(base_pos + bar.location.start_pos - bar.location.start_column,
-                                        base_pos + bar.location.start_pos)
+                  space = range_between(bar.location.start_pos - bar.location.start_column, bar.location.start_pos)
                   corrector.replace(space, ' ' * first_colon_column)
                 end
               end

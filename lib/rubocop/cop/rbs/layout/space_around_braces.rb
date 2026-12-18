@@ -20,7 +20,7 @@ module RuboCop
           def on_rbs_def(decl)
             location = decl.location or return
             paren_level = 0
-            tokens = ::RBS::Parser.lex(location.source).value.reject { |t| t.type == :tTRIVIA }
+            tokens = processed_rbs_source.tokens_in(location)
             ([nil] + tokens).each_cons(3) do |before, token, after|
               next unless token && after
 
@@ -34,45 +34,33 @@ module RuboCop
                 next unless (after.type == :pLPAREN || after.type == :pARROW)
                 next unless paren_level == 0
 
-                check_around_space(location, before, token, after)
+                check_around_space(before, token, after)
               when :pRBRACE # '}'
                 next unless after.type == :pARROW
                 next unless paren_level == 0
 
-                check_around_space(location, before, token, after)
+                check_around_space(before, token, after)
               end
             end
           end
 
-          def check_around_space(base_loc, before, token, after)
+          def check_around_space(before, token, after)
             return unless before.nil? || before.location.end_line == token.location.start_line
             return unless token.location.end_line == after.location.start_line
 
+            brace = location_to_range(token.location)
+            # Not `token.location.source`, which slices the file by character offset.
+            char = token.type == :pLBRACE ? '{' : '}'
+
             if before && (before.location.end_pos + 1 != token.location.start_pos)
-              brace = range_between(
-                base_loc.start_pos + token.location.start_pos,
-                base_loc.start_pos + token.location.end_pos,
-              )
-              add_offense(brace, message: "Use one space before `#{token.location.source}`.") do |corrector|
-                range = range_between(
-                  base_loc.start_pos + before.location.end_pos,
-                  base_loc.start_pos + token.location.start_pos
-                )
-                corrector.replace(range, ' ')
+              add_offense(brace, message: "Use one space before `#{char}`.") do |corrector|
+                corrector.replace(range_between(before.location.end_pos, token.location.start_pos), ' ')
               end
             end
 
             if token.location.end_pos + 1 != after.location.start_pos
-              brace = range_between(
-                base_loc.start_pos + token.location.start_pos,
-                base_loc.start_pos + token.location.end_pos,
-              )
-              add_offense(brace, message: "Use one space after `#{token.location.source}`.") do |corrector|
-                range = range_between(
-                  base_loc.start_pos + token.location.end_pos,
-                  base_loc.start_pos + after.location.start_pos
-                )
-                corrector.replace(range, ' ')
+              add_offense(brace, message: "Use one space after `#{char}`.") do |corrector|
+                corrector.replace(range_between(token.location.end_pos, after.location.start_pos), ' ')
               end
             end
           end
