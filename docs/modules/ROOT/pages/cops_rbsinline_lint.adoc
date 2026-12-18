@@ -12,10 +12,10 @@
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
-| Enabled
+| Pending
 | Yes
 | No
-| -
+| 2.2.0
 | -
 |===
 
@@ -40,16 +40,60 @@ def foo(option: false)
 end
 ----
 
+[#rbsinlinelintconfusingoptionalsymbol]
+== RBSInline/Lint/ConfusingOptionalSymbol
+
+|===
+| Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
+
+| Pending
+| Yes
+| No
+| 2.3.0
+| -
+|===
+
+Checks for an optional symbol literal type without parentheses.
+
+`:sym ?` is an optional type of `:sym`, but it is hard to tell whether
+it is intended or a typo of the symbol `:sym?`.
+Check which one you meant. If you meant the symbol, remove the space.
+If you meant the optional type, write it unambiguously.
+
+[#examples-rbsinlinelintconfusingoptionalsymbol]
+=== Examples
+
+[#default-rbsinlinelintconfusingoptionalsymbol]
+==== default
+
+[source,ruby]
+----
+# bad
+#: (:replace ?) -> void
+def foo(x)
+end
+
+# good
+#: (:replace | nil) -> void
+def foo(x)
+end
+
+# good
+#: ((:replace)?) -> void
+def foo(x)
+end
+----
+
 [#rbsinlinelintduplicateoverload]
 == RBSInline/Lint/DuplicateOverload
 
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
-| Enabled
+| Pending
 | Yes
 | No
-| -
+| 2.2.0
 | -
 |===
 
@@ -80,10 +124,10 @@ end
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
-| Enabled
+| Pending
 | Yes
 | No
-| -
+| 2.2.0
 | -
 |===
 
@@ -114,10 +158,10 @@ end
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
-| Enabled
+| Pending
 | Yes
 | No
-| -
+| 2.2.0
 | -
 |===
 
@@ -145,10 +189,10 @@ end
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
-| Enabled
+| Pending
 | Yes
 | No
-| -
+| 2.2.0
 | -
 |===
 
@@ -179,10 +223,10 @@ end
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
-| Enabled
+| Pending
 | Yes
 | No
-| -
+| 2.2.0
 | -
 |===
 
@@ -227,10 +271,10 @@ end
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
-| Enabled
+| Pending
 | Yes
 | No
-| -
+| 2.2.0
 | -
 |===
 
@@ -267,10 +311,10 @@ end
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
-| Enabled
+| Pending
 | Yes
 | No
-| -
+| 2.2.0
 | -
 |===
 

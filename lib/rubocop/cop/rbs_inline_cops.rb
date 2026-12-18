@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'rbs_inline/lint/ambiguous_keyword_argument_key'
+require_relative 'rbs_inline/lint/confusing_optional_symbol'
 require_relative 'rbs_inline/lint/duplicate_overload'
 require_relative 'rbs_inline/lint/literal_intersection'
 require_relative 'rbs_inline/lint/new_returns_void'

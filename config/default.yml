@@ -126,6 +126,11 @@ RBS/Lint/AmbiguousOperatorPrecedence:
   Description: 'Check ambiguous operator precedence'
   Enabled: true
 
+RBS/Lint/ConfusingOptionalSymbol:
+  Description: 'Check confusing optional symbol literal'
+  Enabled: true
+  VersionAdded: '2.3.0'
+
 RBS/Lint/DuplicateAnnotation:
   Description: 'Checks that there are no repeated annotations'
   Enabled: true
@@ -242,6 +247,11 @@ RBSInline/Lint/AmbiguousKeywordArgumentKey:
   Description: 'Check ambiguous keyword argument key'
   Enabled: pending
   VersionAdded: '2.2.0'
+
+RBSInline/Lint/ConfusingOptionalSymbol:
+  Description: 'Check confusing optional symbol literal'
+  Enabled: pending
+  VersionAdded: '2.3.0'
 
 RBSInline/Lint/DuplicateOverload:
   Description: 'Checks that there are no repeated overload bodies'
