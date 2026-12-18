@@ -61,4 +61,24 @@ RSpec.describe RuboCop::Cop::RBS::Style::RedundantParentheses, :config do
       end
     RBS
   end
+
+  it 'registers an offense after non-ASCII characters' do
+    expect_offense(<<~RBS)
+      # こんにちは
+      class Foo
+        def foo: ("é") -> ("✓")
+                          ^^^^^ Don't use parentheses around simple type.
+        attr_reader a: ("✓")
+                       ^^^^^ Don't use parentheses around simple type.
+      end
+    RBS
+
+    expect_correction(<<~RBS)
+      # こんにちは
+      class Foo
+        def foo: ("é") -> "✓"
+        attr_reader a: "✓"
+      end
+    RBS
+  end
 end

@@ -152,7 +152,8 @@ module RuboCop
           def check_type_at(type, location)
             return unless type&.location && location
 
-            check_type(tokens: tokenize(location.source), type:, base: location.start_pos)
+            tokens, base = tokens_with_base(location)
+            check_type(tokens:, type:, base:)
           end
         end
       end

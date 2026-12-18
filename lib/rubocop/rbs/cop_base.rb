@@ -119,6 +119,12 @@ module RuboCop
         end
       end
 
+      # Uses the shared tokens of the whole file, whose positions are already absolute.
+      #: (::RBS::Location[untyped, untyped] location) -> [Array[::RBS::Parser::Token], Integer]
+      def tokens_with_base(location)
+        [processed_rbs_source.tokens_in(location), 0]
+      end
+
       #: () -> ::RBS::Buffer
       def rbs_buffer
         ::RBS::Buffer.new(

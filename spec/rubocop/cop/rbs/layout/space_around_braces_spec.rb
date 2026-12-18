@@ -70,4 +70,22 @@ RSpec.describe RuboCop::Cop::RBS::Layout::SpaceAroundBraces, :config do
       end
     RBS
   end
+
+  it 'registers an offense after non-ASCII characters' do
+    expect_offense(<<~RBS)
+      # こんにちは
+      class Foo
+        def foo: ("é"){("✓") -> void}-> void
+                      ^ Use one space before `{`.
+                                    ^ Use one space before `}`.
+      end
+    RBS
+
+    expect_correction(<<~RBS)
+      # こんにちは
+      class Foo
+        def foo: ("é") { ("✓") -> void } -> void
+      end
+    RBS
+  end
 end

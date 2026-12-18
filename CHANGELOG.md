@@ -6,6 +6,9 @@
   * `:sym ?` is hard to tell from a typo of `:sym?`. It asks you to check which one you meant, and suggests `:sym | nil` for the optional type.
 * Add `RBS/Lint/DuplicateParameterName` and `RBSInline/Lint/DuplicateParameterName` by @ksss
   * `(Integer data, String data)` is likely a typo of another name.
+* Make `RBS/*` cops fast on sources with non-ASCII characters by @ksss in https://github.com/ksss/rubocop-on-rbs/pull/176
+  * Cops use the tokens of the whole file instead of searching the source by character offset or lexing each definition again.
+  * `RBS/Layout/SpaceBeforeColon` and `RBS/Layout/SpaceBeforeOverload` no longer mistake a `:` or `|` in a quoted method name, an annotation or a comment for the separator.
 
 ## [2.2.0] - 2026-09-28
 

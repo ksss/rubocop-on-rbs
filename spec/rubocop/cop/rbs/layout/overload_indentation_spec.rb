@@ -44,4 +44,27 @@ RSpec.describe RuboCop::Cop::RBS::Layout::OverloadIndentation, :config do
       end
     RBS
   end
+
+  it 'registers an offense after non-ASCII characters' do
+    expect_offense(<<~RBS)
+      # こんにちは
+      class Foo
+        def foo: () -> "é" | () -> top
+                           ^ Insert newline before `|`
+        def bar: () -> "✓"
+             | () -> void
+             ^ Indent the `|` to the first `:`
+      end
+    RBS
+
+    expect_correction(<<~RBS)
+      # こんにちは
+      class Foo
+        def foo: () -> "é"
+               | () -> top
+        def bar: () -> "✓"
+               | () -> void
+      end
+    RBS
+  end
 end

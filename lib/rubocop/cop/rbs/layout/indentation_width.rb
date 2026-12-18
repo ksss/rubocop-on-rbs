@@ -69,13 +69,10 @@ module RuboCop
             cop_config['Width'] || 2
           end
 
+          # Both values are character offsets, so this avoids scanning the source
+          # (which is slow on non-ASCII sources).
           def line_start_pos(decl)
-            rindex = processed_source.raw_source.rindex(/\R/, decl.location.start_pos)
-            if rindex
-              rindex + 1
-            else
-              0
-            end
+            decl.location.start_pos - decl.location.start_column
           end
         end
       end

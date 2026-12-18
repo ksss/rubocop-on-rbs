@@ -16,10 +16,11 @@ module RuboCop
 
             include RuboCop::RBS::OnTypeHelper
 
-            def initialize(base_type: nil, &block)
+            # `tokens` covers `base_type`, and `base` is added to their positions.
+            def initialize(base_type:, tokens:, base:, &block)
               @base_type = base_type
-              @base = base_type.location.start_pos
-              @tokens = tokenize(base_type.location.source)
+              @base = base
+              @tokens = tokens
               @block = block
             end
 
@@ -140,10 +141,6 @@ module RuboCop
                 token.location.start_pos + @base >= pos
               end or raise
             end
-
-            def tokenize(source)
-              ::RBS::Parser.lex(source).value.reject { |t| t.type == :tTRIVIA }
-            end
           end
 
           MSG = 'Insert `()` when empty argument'
@@ -152,12 +149,15 @@ module RuboCop
           def check_def(decl)
             decl.overloads.each do |overload|
               method_type = overload.method_type
-              if method_type.location
-                MethodTypeChecker.new(base_type: method_type) { |s, e| report(s, e) }.check
+              if (location = method_type.location)
+                tokens, base = tokens_with_base(location)
+                MethodTypeChecker.new(base_type: method_type, tokens:, base:) { |s, e| report(s, e) }.check
               else
                 # Doc-style inline annotations (`# @rbs x: ^ -> void`) have no method type location.
                 method_type.each_type do |type|
-                  MethodTypeChecker.new(base_type: type) { |s, e| report(s, e) }.check_type if type.location
+                  type_location = type.location or next
+                  tokens, base = tokens_with_base(type_location)
+                  MethodTypeChecker.new(base_type: type, tokens:, base:) { |s, e| report(s, e) }.check_type
                 end
               end
             end
@@ -166,9 +166,10 @@ module RuboCop
           #: (untyped member) -> void
           def check_member(member)
             type = member.type
-            return unless type&.location
+            location = type&.location or return
 
-            MethodTypeChecker.new(base_type: type) { |s, e| report(s, e) }.check_type
+            tokens, base = tokens_with_base(location)
+            MethodTypeChecker.new(base_type: type, tokens:, base:) { |s, e| report(s, e) }.check_type
           end
 
           #: (Integer start_pos, Integer end_pos) -> void

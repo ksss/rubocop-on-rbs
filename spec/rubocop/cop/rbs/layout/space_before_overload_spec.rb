@@ -51,4 +51,40 @@ RSpec.describe RuboCop::Cop::RBS::Layout::SpaceBeforeOverload, :config do
       end
     RBS
   end
+
+  it 'registers an offense after non-ASCII characters' do
+    expect_offense(<<~RBS)
+      # こんにちは
+      class Foo
+        # é
+        def foo:() -> "✓"
+               ^ Use one space before overload.
+               |  () -> "✓"
+               ^ Use one space before overload.
+        def bar:  %a{x} () -> void
+               ^ Use one space before overload.
+      end
+    RBS
+
+    expect_correction(<<~RBS)
+      # こんにちは
+      class Foo
+        # é
+        def foo: () -> "✓"
+               | () -> "✓"
+        def bar: %a{x} () -> void
+      end
+    RBS
+  end
+
+  it 'ignores separator characters inside annotations and comments' do
+    expect_no_offenses(<<~RBS)
+      class Foo
+        def foo: %a{x:y} () -> void
+               | %a{x|y} () -> void
+        def bar: # x:y
+          () -> void
+      end
+    RBS
+  end
 end

@@ -17,12 +17,11 @@ module RuboCop
               next unless !func.required_keywords.empty? || !func.optional_keywords.empty?
 
               location = overload.method_type.location or next
-              base_pos = location.start_pos
-              lex_result = ::RBS::Parser.lex(location.source)
+              tokens, base_pos = tokens_with_base(location)
               buf = []
-              lex_result.value.each do |token|
+              tokens.each do |token|
                 case token.type
-                when :pLPAREN, :pRPAREN, :tTRIVIA
+                when :pLPAREN, :pRPAREN
                   # skip
                 when :pCOLON
                   next if buf.empty?

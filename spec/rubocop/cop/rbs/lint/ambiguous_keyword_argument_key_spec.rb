@@ -20,4 +20,15 @@ RSpec.describe RuboCop::Cop::RBS::Lint::AmbiguousKeywordArgumentKey, :config do
       end
     RBS
   end
+
+  it 'registers an offense after non-ASCII characters' do
+    expect_offense(<<~RBS)
+      # こんにちは
+      class Foo
+        def foo: ("é", aaa?: "✓", Bbb: Integer) -> void
+                       ^^^^ `aaa?` is not local variable name. Did you mean `?aaa` for optional keyword argument?
+                                  ^^^ `Bbb` is not local variable name.
+      end
+    RBS
+  end
 end

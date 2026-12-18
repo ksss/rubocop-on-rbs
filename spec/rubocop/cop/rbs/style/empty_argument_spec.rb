@@ -65,4 +65,25 @@ RSpec.describe RuboCop::Cop::RBS::Style::EmptyArgument, :config do
       end
     RBS
   end
+
+  it 'registers an offense after non-ASCII characters' do
+    expect_offense(<<~RBS)
+      # こんにちは
+      class Foo
+        def foo: ("é") { -> void } -> ^-> "✓"
+                         ^ Insert `()` when empty argument
+                                       ^ Insert `()` when empty argument
+        CONST: ^-> "✓"
+                ^ Insert `()` when empty argument
+      end
+    RBS
+
+    expect_correction(<<~RBS)
+      # こんにちは
+      class Foo
+        def foo: ("é") { () -> void } -> ^() -> "✓"
+        CONST: ^() -> "✓"
+      end
+    RBS
+  end
 end
