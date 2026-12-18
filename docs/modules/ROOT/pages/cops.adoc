@@ -25,6 +25,7 @@
 
 * xref:cops_rbs_lint.adoc#rbslintambiguouskeywordargumentkey[RBS/Lint/AmbiguousKeywordArgumentKey]
 * xref:cops_rbs_lint.adoc#rbslintambiguousoperatorprecedence[RBS/Lint/AmbiguousOperatorPrecedence]
+* xref:cops_rbs_lint.adoc#rbslintconfusingoptionalsymbol[RBS/Lint/ConfusingOptionalSymbol]
 * xref:cops_rbs_lint.adoc#rbslintduplicateannotation[RBS/Lint/DuplicateAnnotation]
 * xref:cops_rbs_lint.adoc#rbslintduplicateoverload[RBS/Lint/DuplicateOverload]
 * xref:cops_rbs_lint.adoc#rbslintimplicitlyreturnsnil[RBS/Lint/ImplicitlyReturnsNil]
@@ -55,6 +56,7 @@
 === Department xref:cops_rbsinline_lint.adoc[RBSInline/Lint]
 
 * xref:cops_rbsinline_lint.adoc#rbsinlinelintambiguouskeywordargumentkey[RBSInline/Lint/AmbiguousKeywordArgumentKey]
+* xref:cops_rbsinline_lint.adoc#rbsinlinelintconfusingoptionalsymbol[RBSInline/Lint/ConfusingOptionalSymbol]
 * xref:cops_rbsinline_lint.adoc#rbsinlinelintduplicateoverload[RBSInline/Lint/DuplicateOverload]
 * xref:cops_rbsinline_lint.adoc#rbsinlinelintliteralintersection[RBSInline/Lint/LiteralIntersection]
 * xref:cops_rbsinline_lint.adoc#rbsinlinelintnewreturnsvoid[RBSInline/Lint/NewReturnsVoid]

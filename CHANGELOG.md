@@ -2,6 +2,8 @@
 
 * Add `RBS/Style/NumberedArgName` by @ksss in https://github.com/ksss/rubocop-on-rbs/pull/169
   * It replaces the `rbs.no_arg` rule of goodcheck, removed in https://github.com/ruby/rbs/pull/3344
+* Add `RBS/Lint/ConfusingOptionalSymbol` and `RBSInline/Lint/ConfusingOptionalSymbol` by @ksss in https://github.com/ksss/rubocop-on-rbs/pull/174
+  * `:sym ?` is hard to tell from a typo of `:sym?`. It asks you to check which one you meant, and suggests `:sym | nil` for the optional type.
 
 ## [2.2.0] - 2026-09-28
 

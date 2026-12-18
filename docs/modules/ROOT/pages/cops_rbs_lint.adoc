@@ -63,6 +63,44 @@ def foo: (A | B & C) -> void
 def foo: (A | (B & C)) -> void
 ----
 
+[#rbslintconfusingoptionalsymbol]
+== RBS/Lint/ConfusingOptionalSymbol
+
+|===
+| Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
+
+| Enabled
+| Yes
+| No
+| 2.3.0
+| -
+|===
+
+Checks for an optional symbol literal type without parentheses.
+
+`:sym ?` is an optional type of `:sym`, but it is hard to tell whether
+it is intended or a typo of the symbol `:sym?`.
+Check which one you meant. If you meant the symbol, remove the space.
+If you meant the optional type, write it unambiguously.
+
+[#examples-rbslintconfusingoptionalsymbol]
+=== Examples
+
+[#default-rbslintconfusingoptionalsymbol]
+==== default
+
+[source,rbs]
+----
+# bad
+def foo: (:replace ?) -> void
+
+# good
+def foo: (:replace | nil) -> void
+
+# good
+def foo: ((:replace)?) -> void
+----
+
 [#rbslintduplicateannotation]
 == RBS/Lint/DuplicateAnnotation
 
