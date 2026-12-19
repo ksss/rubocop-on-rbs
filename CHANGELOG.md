@@ -10,7 +10,7 @@
   * Cops use the tokens of the whole file instead of searching the source by character offset or lexing each definition again.
   * `RBS/Layout/SpaceBeforeColon` and `RBS/Layout/SpaceBeforeOverload` no longer mistake a `:` or `|` in a quoted method name, an annotation or a comment for the separator.
 * Make `RBS/Layout/ExtraSpacing` fast on large files by @ksss in https://github.com/ksss/rubocop-on-rbs/pull/177
-* Fix autocorrect of `RBS/Style/InitializeReturnType` and `RBSInline/Style/InitializeReturnType` to remove the parentheses around the return type by @ksss
+* Fix autocorrect of `RBS/Style/InitializeReturnType` and `RBSInline/Style/InitializeReturnType` to remove the parentheses around the return type by @ksss in https://github.com/ksss/rubocop-on-rbs/pull/179
   * `-> (nil | false)` was corrected to `-> (void)`. It is now corrected to `-> void`.
 
 ## [2.2.0] - 2026-09-28
