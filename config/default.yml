@@ -234,6 +234,11 @@ RBS/Style/RedundantParentheses:
   Description: 'Remove redundant parentheses'
   Enabled: true
 
+RBS/Style/SetterReturnType:
+  Description: 'Use `void` for setter method'
+  Enabled: true
+  VersionAdded: '2.3.0'
+
 RBS/Style/TrueFalse:
   Description: 'Use bool instead of true | false'
   Enabled: true
@@ -351,6 +356,11 @@ RBSInline/Style/RedundantParentheses:
   Description: 'Remove redundant parentheses'
   Enabled: pending
   VersionAdded: '2.2.0'
+
+RBSInline/Style/SetterReturnType:
+  Description: 'Use `void` for setter method'
+  Enabled: pending
+  VersionAdded: '2.3.0'
 
 RBSInline/Style/TrueFalse:
   Description: 'Use bool instead of true | false'

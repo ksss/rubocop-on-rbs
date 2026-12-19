@@ -314,6 +314,42 @@ def foo: () -> bool
 def foo: ((true | false)) -> bool
 ----
 
+[#rbsstylesetterreturntype]
+== RBS/Style/SetterReturnType
+
+|===
+| Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
+
+| Enabled
+| Yes
+| Always
+| 2.3.0
+| -
+|===
+
+The return value of a setter method is not used.
+`obj.name = value` always evaluates to `value`, whatever the method returns,
+and type checkers such as Steep give the expression the type of `value`.
+Use `void` to say that the return value should not be used.
+It also stops type checkers from checking the method body against an unused return type.
+
+`[]=` and operators ending with `=`, such as `==`, are not checked.
+
+[#examples-rbsstylesetterreturntype]
+=== Examples
+
+[source,rbs]
+----
+# bad
+def name=: (String) -> String
+
+# good
+def name=: (String) -> void
+
+# good
+def name=: (String) -> untyped
+----
+
 [#rbsstyletruefalse]
 == RBS/Style/TrueFalse
 
