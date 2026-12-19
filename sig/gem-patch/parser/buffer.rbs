@@ -1,0 +1,9 @@
+# Not declared in gem_rbs_collection (parser 3.2)
+module Parser
+  module Source
+    class Buffer
+      def slice: (Integer start, ?Integer length) -> String
+               | (::Range[Integer] range) -> String
+    end
+  end
+end
