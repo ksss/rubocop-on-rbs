@@ -6,7 +6,7 @@
   * `:sym ?` is hard to tell from a typo of `:sym?`. It asks you to check which one you meant, and suggests `:sym | nil` for the optional type.
 * Add `RBS/Lint/DuplicateParameterName` and `RBSInline/Lint/DuplicateParameterName` by @ksss
   * `(Integer data, String data)` is likely a typo of another name.
-* Add `RBS/Style/SetterReturnType` and `RBSInline/Style/SetterReturnType` by @ksss
+* Add `RBS/Style/SetterReturnType` and `RBSInline/Style/SetterReturnType` by @ksss in https://github.com/ksss/rubocop-on-rbs/pull/178
   * `obj.name = value` always evaluates to `value`, so the return type of a setter method is not used. It asks you to write `void`.
 * Make `RBS/*` cops fast on sources with non-ASCII characters by @ksss in https://github.com/ksss/rubocop-on-rbs/pull/176
   * Cops use the tokens of the whole file instead of searching the source by character offset or lexing each definition again.
