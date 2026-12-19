@@ -18,6 +18,24 @@ RSpec.describe RuboCop::Cop::RBS::Style::InitializeReturnType, :config do
     RBS
   end
 
+  it 'replaces the parentheses around the return type' do
+    expect_offense(<<~RBS)
+      class Foo
+        def initialize: () -> (nil | false)
+                               ^^^^^^^^^^^ `#initialize` method should return `void`
+                      | (Integer) -> ( (nil) )
+                                        ^^^ `#initialize` method should return `void`
+      end
+    RBS
+
+    expect_correction(<<~RBS)
+      class Foo
+        def initialize: () -> void
+                      | (Integer) -> void
+      end
+    RBS
+  end
+
   it 'not registers an offense' do
     expect_no_offenses(<<~RBS)
       class Foo
