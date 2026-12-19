@@ -12,10 +12,10 @@
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
-| Enabled
+| Pending
 | Yes
 | Always
-| -
+| 2.2.0
 | -
 |===
 
@@ -43,10 +43,10 @@ end
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
-| Enabled
+| Pending
 | Yes
 | Always
-| -
+| 2.2.0
 | -
 |===
 
@@ -74,10 +74,10 @@ end
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
-| Enabled
+| Pending
 | Yes
 | Always
-| -
+| 2.2.0
 | -
 |===
 
@@ -113,10 +113,10 @@ end
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
-| Enabled
+| Pending
 | Yes
 | Always
-| -
+| 2.2.0
 | -
 |===
 
@@ -149,10 +149,10 @@ end
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
-| Enabled
+| Pending
 | Yes
 | Always
-| -
+| 2.2.0
 | -
 |===
 
@@ -190,10 +190,10 @@ end
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
-| Enabled
+| Pending
 | Yes
 | Always
-| -
+| 2.2.0
 | -
 |===
 
@@ -229,10 +229,10 @@ end
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
-| Enabled
+| Pending
 | Yes
 | Always
-| -
+| 2.2.0
 | -
 |===
 
@@ -260,10 +260,10 @@ end
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
-| Enabled
+| Pending
 | Yes
 | Always
-| -
+| 2.2.0
 | -
 |===
 
@@ -291,10 +291,10 @@ end
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
-| Enabled
+| Pending
 | Yes
 | Always
-| -
+| 2.2.0
 | -
 |===
 
@@ -326,16 +326,65 @@ def foo(x)
 end
 ----
 
+[#rbsinlinestylesetterreturntype]
+== RBSInline/Style/SetterReturnType
+
+|===
+| Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
+
+| Pending
+| Yes
+| Always
+| 2.3.0
+| -
+|===
+
+The return value of a setter method is not used.
+`obj.name = value` always evaluates to `value`, whatever the method returns,
+and type checkers such as Steep give the expression the type of `value`.
+Use `void` to say that the return value should not be used.
+It also stops type checkers from checking the method body against an unused return type.
+
+`[]=` and operators ending with `=`, such as `==`, are not checked.
+
+[#examples-rbsinlinestylesetterreturntype]
+=== Examples
+
+[source,ruby]
+----
+# bad
+def name=(name) #: String
+  @name = name
+end
+
+# bad
+# @rbs return: String
+def name=(name)
+  @name = name
+end
+
+# good
+def name=(name) #: void
+  @name = name
+end
+
+# good
+# @rbs return: untyped
+def name=(name)
+  @name = name
+end
+----
+
 [#rbsinlinestyletruefalse]
 == RBSInline/Style/TrueFalse
 
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
-| Enabled
+| Pending
 | Yes
 | Always
-| -
+| 2.2.0
 | -
 |===
 

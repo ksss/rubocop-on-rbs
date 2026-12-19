@@ -52,6 +52,7 @@
 * xref:cops_rbs_style.adoc#rbsstylenumberedargname[RBS/Style/NumberedArgName]
 * xref:cops_rbs_style.adoc#rbsstyleoptionalnil[RBS/Style/OptionalNil]
 * xref:cops_rbs_style.adoc#rbsstyleredundantparentheses[RBS/Style/RedundantParentheses]
+* xref:cops_rbs_style.adoc#rbsstylesetterreturntype[RBS/Style/SetterReturnType]
 * xref:cops_rbs_style.adoc#rbsstyletruefalse[RBS/Style/TrueFalse]
 
 === Department xref:cops_rbsinline_lint.adoc[RBSInline/Lint]
@@ -78,4 +79,5 @@
 * xref:cops_rbsinline_style.adoc#rbsinlinestyleinstancewithinstance[RBSInline/Style/InstanceWithInstance]
 * xref:cops_rbsinline_style.adoc#rbsinlinestyleoptionalnil[RBSInline/Style/OptionalNil]
 * xref:cops_rbsinline_style.adoc#rbsinlinestyleredundantparentheses[RBSInline/Style/RedundantParentheses]
+* xref:cops_rbsinline_style.adoc#rbsinlinestylesetterreturntype[RBSInline/Style/SetterReturnType]
 * xref:cops_rbsinline_style.adoc#rbsinlinestyletruefalse[RBSInline/Style/TrueFalse]
