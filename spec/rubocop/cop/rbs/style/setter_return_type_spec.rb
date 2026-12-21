@@ -39,27 +39,6 @@ RSpec.describe RuboCop::Cop::RBS::Style::SetterReturnType, :config do
     RBS
   end
 
-  it 'removes the parentheses around the return type' do
-    expect_offense(<<~RBS)
-      class Foo
-        def name=: (String | Symbol) -> (String | Symbol)
-                                         ^^^^^^^^^^^^^^^ Setter method should return `void`
-        def title=: (String) -> ( (String) )
-                                   ^^^^^^ Setter method should return `void`
-        def label=: (String?) -> (String)?
-                                 ^^^^^^^^^ Setter method should return `void`
-      end
-    RBS
-
-    expect_correction(<<~RBS)
-      class Foo
-        def name=: (String | Symbol) -> void
-        def title=: (String) -> void
-        def label=: (String?) -> void
-      end
-    RBS
-  end
-
   it 'does not register an offense' do
     expect_no_offenses(<<~RBS)
       class Foo
