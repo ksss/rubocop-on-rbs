@@ -8,6 +8,7 @@
   * `(Integer data, String data)` is likely a typo of another name.
 * Add `RBS/Style/SetterReturnType` and `RBSInline/Style/SetterReturnType` by @ksss in https://github.com/ksss/rubocop-on-rbs/pull/178
   * `obj.name = value` always evaluates to `value`, so the return type of a setter method is not used. It asks you to write `void`.
+  * `RBS/Style/SetterReturnType` is `Enabled: pending`, because existing signatures often return the assigned value. Use `NewCops: enable` to enable it now.
 * Make `RBS/*` cops fast on sources with non-ASCII characters by @ksss in https://github.com/ksss/rubocop-on-rbs/pull/176
   * Cops use the tokens of the whole file instead of searching the source by character offset or lexing each definition again.
   * `RBS/Layout/SpaceBeforeColon` and `RBS/Layout/SpaceBeforeOverload` no longer mistake a `:` or `|` in a quoted method name, an annotation or a comment for the separator.

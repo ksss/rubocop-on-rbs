@@ -320,7 +320,7 @@ def foo: ((true | false)) -> bool
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
-| Enabled
+| Pending
 | Yes
 | Always
 | 2.3.0
