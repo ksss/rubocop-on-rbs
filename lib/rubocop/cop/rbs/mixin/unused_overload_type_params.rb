@@ -14,34 +14,55 @@ module RuboCop
           #: (::RBS::AST::Members::MethodDefinition | ::RBS::AST::Ruby::Members::DefMember decl) -> void
           def check_def(decl)
             decl.overloads.each do |overload|
-              method_type = overload.method_type
-              next if method_type.type_params.empty?
+              next if overload.method_type.type_params.empty?
 
-              bound_names = bound_variable_names(method_type.type_params)
-              used_names = method_type.each_type.flat_map { |type| variable_names(type) }
+              check_single_use(overload.method_type)
 
-              check_unused(method_type, bound_names + used_names)
-              check_single_use(method_type, bound_names, used_names)
+              type_params = overload.method_type.type_params.dup
+              map = type_params.to_h { |param| [param.name, param] }
+              type_params.each do |type_param|
+                if type_param.upper_bound
+                  used_variable_in_type(type_param.upper_bound) do |var|
+                    map.delete(var.name)
+                  end
+                end
+              end
+              overload.method_type.each_type do |type|
+                used_variable_in_type(type) do |var|
+                  map.delete(var.name)
+                end
+              end
+              next if map.empty?
+
+              map.each do |name, type_param|
+                next unless type_param.location
+
+                t = location_to_range(type_param.location[:name])
+                add_offense(t, message: format(MSG, variable: name))
+              end
+            end
+          end
+
+          #: (::RBS::Types::t type) { (::RBS::Types::Variable) -> void } -> void
+          def used_variable_in_type(type, &block)
+            case type
+            when ::RBS::Types::Variable
+              yield type
+            else
+              type.each_type do |t|
+                used_variable_in_type(t, &block)
+              end
             end
           end
 
           private
 
-          #: (::RBS::MethodType method_type, Array[Symbol] names) -> void
-          def check_unused(method_type, names)
-            method_type.type_params.each do |type_param|
-              next if names.include?(type_param.name)
-              next unless type_param.location
-
-              range = location_to_range(type_param.location[:name])
-              add_offense(range, message: format(MSG, variable: type_param.name))
-            end
-          end
-
           # A type variable relates types to each other.
           # When it appears only as the type of one parameter, it relates nothing.
-          #: (::RBS::MethodType method_type, Array[Symbol] bound_names, Array[Symbol] used_names) -> void
-          def check_single_use(method_type, bound_names, used_names)
+          #: (::RBS::MethodType method_type) -> void
+          def check_single_use(method_type)
+            bound_names = bound_variable_names(method_type.type_params)
+            used_names = method_type.each_type.flat_map { |type| variable_names(type) }
             replacements = {} #: Hash[::RBS::AST::TypeParam, Parser::Source::Range]
             method_type.type_params.each do |type_param|
               next if type_param.lower_bound_type

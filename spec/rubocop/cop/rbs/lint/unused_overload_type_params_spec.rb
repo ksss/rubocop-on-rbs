@@ -28,7 +28,7 @@ RSpec.describe RuboCop::Cop::RBS::Lint::UnusedOverloadTypeParams, :config do
         def bar: [T] (Array[T | Integer]) -> void
         def baz: [T] ({a: array[[T]]}) -> void
         def nest: [A < Array[B], B < Integer] (A) -> void
-        def alias_bound: [A < array[B], B] (A) -> void
+        def alias_bound: [A < array[B], B] (A, B) -> void
         def return: [T] (T) -> T
         def two_params: [T] (T, T) -> void
         def block: [T] (T) { (T) -> void } -> void
