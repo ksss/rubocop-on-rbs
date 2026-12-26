@@ -236,7 +236,7 @@ RBS/Style/RedundantParentheses:
 
 RBS/Style/SetterReturnType:
   Description: 'Use `void` for setter method'
-  Enabled: true
+  Enabled: pending
   VersionAdded: '2.3.0'
 
 RBS/Style/TrueFalse:
