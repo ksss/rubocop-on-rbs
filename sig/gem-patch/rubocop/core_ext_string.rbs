@@ -1,0 +1,4 @@
+# RuboCop defines String#blank? in lib/rubocop/core_ext/string.rb
+class String
+  def blank?: () -> bool
+end

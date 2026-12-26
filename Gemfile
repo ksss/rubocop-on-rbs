@@ -4,7 +4,6 @@ source 'https://rubygems.org'
 
 gemspec
 
-gem 'activesupport'
 gem 'prism'
 gem 'rake'
 gem 'rbs'
