@@ -42,20 +42,20 @@ module RuboCop
           # When it appears only as the type of one parameter, it relates nothing.
           #: (::RBS::MethodType method_type, Array[Symbol] bound_names, Array[Symbol] used_names) -> void
           def check_single_use(method_type, bound_names, used_names)
-            replacements = {} #: Hash[::RBS::AST::TypeParam, ::RBS::Types::Variable]
+            replacements = {} #: Hash[::RBS::AST::TypeParam, Parser::Source::Range]
             method_type.type_params.each do |type_param|
-              next unless type_param.location
               next if type_param.lower_bound_type
               next if bound_names.include?(type_param.name)
               next unless used_names.count(type_param.name) == 1
               next if refers_type_params?(type_param, method_type)
 
-              variable = find_param_variable(method_type, type_param.name) or next
-              replacements[type_param] = variable
+              location = find_param_variable_location(method_type, type_param.name) or next
+              replacements[type_param] = location_to_range(location)
             end
 
             replacements.each_key do |type_param|
-              range = location_to_range(type_param.location[:name])
+              location = type_param.location or next
+              range = location_to_range(location[:name])
               message = format(MSG_SINGLE_USE, variable: type_param.name, replacement: replacement_source(type_param))
               add_offense(range, message:) do |corrector|
                 # Correct the whole overload at once, because the offenses share the type parameter list.
@@ -66,19 +66,22 @@ module RuboCop
 
           # @rbs corrector: RuboCop::Cop::Corrector
           # @rbs method_type: ::RBS::MethodType
-          # @rbs replacements: Hash[::RBS::AST::TypeParam, ::RBS::Types::Variable]
+          # @rbs replacements: Hash[::RBS::AST::TypeParam, Parser::Source::Range]
           # @rbs return: void
           def correct_single_use(corrector, method_type, replacements)
-            replacements.each do |type_param, variable|
-              corrector.replace(location_to_range(variable.location), replacement_source(type_param))
+            method_type_location = method_type.location or return
+            list_location = method_type_location[:type_params] or return
+
+            replacements.each do |type_param, variable_range|
+              corrector.replace(variable_range, replacement_source(type_param))
             end
 
-            list_range = location_to_range(method_type.location[:type_params])
+            list_range = location_to_range(list_location)
             rest = method_type.type_params.reject { |type_param| replacements.key?(type_param) }
             if rest.empty?
               corrector.remove(range_with_surrounding_space(list_range, side: :right, newlines: false))
             else
-              corrector.replace(list_range, "[#{rest.map { |type_param| type_param.location.source }.join(', ')}]")
+              corrector.replace(list_range, "[#{rest.map { |type_param| type_param.location&.source }.join(', ')}]")
             end
           end
 
@@ -87,11 +90,11 @@ module RuboCop
             type_param.upper_bound_type&.location&.source || 'untyped'
           end
 
-          #: (::RBS::MethodType method_type, Symbol name) -> ::RBS::Types::Variable?
-          def find_param_variable(method_type, name)
+          #: (::RBS::MethodType method_type, Symbol name) -> ::RBS::Location[untyped, untyped]?
+          def find_param_variable_location(method_type, name)
             method_type.type.each_param do |param|
               type = param.type
-              return type if type.is_a?(::RBS::Types::Variable) && type.name == name && type.location
+              return type.location if type.is_a?(::RBS::Types::Variable) && type.name == name
             end
             nil
           end
