@@ -11,9 +11,37 @@ RSpec.describe RuboCop::Cop::RBSInline::Lint::UnusedOverloadTypeParams, :config 
         def foo
         end
 
-        # @rbs [T, U] (T) -> void
+        # @rbs [T, U] (T) -> T
                    ^ Unused overload type variable - `U`.
         def bar(x)
+        end
+      end
+    RUBY
+  end
+
+  it 'registers an offense and corrects type variables used only as a parameter' do
+    expect_offense(<<~RUBY)
+      class Foo
+        #: [T] (T) -> void
+            ^ Overload type variable `T` is used only once. Use `untyped` instead.
+        def foo(x)
+        end
+
+        # @rbs [T, U < _ToInt] (T, U) -> T
+                   ^ Overload type variable `U` is used only once. Use `_ToInt` instead.
+        def bar(x, y)
+        end
+      end
+    RUBY
+
+    expect_correction(<<~RUBY)
+      class Foo
+        #: (untyped) -> void
+        def foo(x)
+        end
+
+        # @rbs [T] (T, _ToInt) -> T
+        def bar(x, y)
         end
       end
     RUBY

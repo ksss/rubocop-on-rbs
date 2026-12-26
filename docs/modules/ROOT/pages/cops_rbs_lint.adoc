@@ -415,12 +415,16 @@ end
 
 | Enabled
 | Yes
-| No
+| Always
 | -
 | -
 |===
 
 Notice unused overload type parameters.
+
+A type parameter that appears only once, as the type of a parameter, is also useless,
+because it does not relate the parameter to any other type.
+The autocorrection replaces it with its upper bound, or `untyped` if it has no upper bound.
 
 [#examples-rbslintunusedoverloadtypeparams]
 === Examples
@@ -430,8 +434,20 @@ Notice unused overload type parameters.
 # bad
 def foo: [T] () -> void
 
+# bad
+def foo: [T] (T) -> void
+
+# bad
+def foo: [T < _ToInt] (T) -> void
+
 # good
 def foo: [T] (T) -> T
+
+# good
+def foo: (untyped) -> void
+
+# good
+def foo: (_ToInt) -> void
 ----
 
 [#rbslintunusedtypealiastypeparams]
