@@ -84,6 +84,7 @@ module RuboCop
 
           def next_line_empty?(last_send_line)
             next_line = processed_source[last_send_line]
+            return true unless next_line
 
             body_end?(last_send_line) || next_line.blank?
           end
