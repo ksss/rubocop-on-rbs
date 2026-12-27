@@ -19,6 +19,52 @@ RSpec.describe RuboCop::Cop::RBS::Lint::UnusedOverloadTypeParams, :config do
                 ^ Unused overload type variable - `B`.
       end
     RBS
+
+    expect_correction(<<~RBS)
+      class Foo
+        def foo: () -> void
+        def bar: [A] (A) -> A
+        def baz: [T < Integer] () -> T
+      end
+
+      class Bar[A]
+        def m: () -> A
+      end
+    RBS
+  end
+
+  it 'corrects unused type variables and type variables used only once together' do
+    expect_offense(<<~RBS)
+      class Foo
+        def foo: [A, B, C] (A, C) -> A
+                     ^ Unused overload type variable - `B`.
+                        ^ Overload type variable `C` is used only once. Use `top` instead.
+        def bar: [A, B] (A) -> void
+                  ^ Overload type variable `A` is used only once. Use `top` instead.
+                     ^ Unused overload type variable - `B`.
+        def baz: [A < Array[B], B] () -> void
+                  ^ Unused overload type variable - `A`.
+      end
+    RBS
+
+    expect_correction(<<~RBS)
+      class Foo
+        def foo: [A] (A, top) -> A
+        def bar: (top) -> void
+        def baz: () -> void
+      end
+    RBS
+  end
+
+  it 'does not remove a type variable in the bound of another one' do
+    expect_offense(<<~RBS)
+      class Foo
+        def foo: [A < array[B], B] (A) -> A
+                                ^ Unused overload type variable - `B`.
+      end
+    RBS
+
+    expect_no_corrections
   end
 
   it 'does not register an offense' do

@@ -17,6 +17,18 @@ RSpec.describe RuboCop::Cop::RBSInline::Lint::UnusedOverloadTypeParams, :config 
         end
       end
     RUBY
+
+    expect_correction(<<~RUBY)
+      class Foo
+        #: () -> void
+        def foo
+        end
+
+        # @rbs [T] (T) -> T
+        def bar(x)
+        end
+      end
+    RUBY
   end
 
   it 'registers an offense and corrects type variables used only as a parameter' do

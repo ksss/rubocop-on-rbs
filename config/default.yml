@@ -183,6 +183,7 @@ RBS/Lint/UselessAccessModifier:
 RBS/Lint/UnusedOverloadTypeParams:
   Description: 'Check redundant overload type params'
   Enabled: true
+  SafeAutoCorrect: false
 
 RBS/Lint/UnusedTypeAliasTypeParams:
   Description: 'Check redundant type alias type params'
@@ -305,6 +306,7 @@ RBSInline/Lint/UnusedAnnotation:
 RBSInline/Lint/UnusedOverloadTypeParams:
   Description: 'Check redundant overload type params'
   Enabled: pending
+  SafeAutoCorrect: false
   VersionAdded: '2.2.0'
 
 ## RBSInline/Style
