@@ -108,7 +108,7 @@ module RuboCop
 
           #: (::RBS::AST::TypeParam type_param) -> String
           def replacement_source(type_param)
-            type_param.upper_bound_type&.location&.source || 'untyped'
+            type_param.upper_bound_type&.location&.source || 'top'
           end
 
           #: (::RBS::MethodType method_type, Symbol name) -> ::RBS::Location[untyped, untyped]?

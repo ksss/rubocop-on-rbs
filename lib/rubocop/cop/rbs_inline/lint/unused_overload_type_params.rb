@@ -8,7 +8,7 @@ module RuboCop
         #
         # A type parameter that appears only once, as the type of a parameter, is also useless,
         # because it does not relate the parameter to any other type.
-        # The autocorrection replaces it with its upper bound, or `untyped` if it has no upper bound.
+        # The autocorrection replaces it with its upper bound, or `top` if it has no upper bound.
         #
         # @example
         #   # bad
@@ -22,7 +22,7 @@ module RuboCop
         #   end
         #
         #   # good
-        #   #: (untyped) -> void
+        #   #: (top) -> void
         #   def foo(x)
         #   end
         #

@@ -23,7 +23,7 @@ RSpec.describe RuboCop::Cop::RBSInline::Lint::UnusedOverloadTypeParams, :config 
     expect_offense(<<~RUBY)
       class Foo
         #: [T] (T) -> void
-            ^ Overload type variable `T` is used only once. Use `untyped` instead.
+            ^ Overload type variable `T` is used only once. Use `top` instead.
         def foo(x)
         end
 
@@ -36,7 +36,7 @@ RSpec.describe RuboCop::Cop::RBSInline::Lint::UnusedOverloadTypeParams, :config 
 
     expect_correction(<<~RUBY)
       class Foo
-        #: (untyped) -> void
+        #: (top) -> void
         def foo(x)
         end
 

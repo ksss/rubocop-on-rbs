@@ -1,7 +1,7 @@
 ## [Unreleased]
 
 * Detect type variables used only once as a parameter type in `RBS/Lint/UnusedOverloadTypeParams` and `RBSInline/Lint/UnusedOverloadTypeParams` by @ksss
-  * `[T < _ToInt] (T) -> void` is autocorrected to `(_ToInt) -> void`, and `[T] (T) -> void` to `(untyped) -> void`.
+  * `[T < _ToInt] (T) -> void` is autocorrected to `(_ToInt) -> void`, and `[T] (T) -> void` to `(top) -> void`.
 
 ## [2.3.0] - 2026-12-26
 

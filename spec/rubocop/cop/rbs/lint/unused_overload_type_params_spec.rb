@@ -43,19 +43,19 @@ RSpec.describe RuboCop::Cop::RBS::Lint::UnusedOverloadTypeParams, :config do
     expect_offense(<<~RBS)
       class Foo[E]
         def free: [T] (T x) -> void
-                   ^ Overload type variable `T` is used only once. Use `untyped` instead.
+                   ^ Overload type variable `T` is used only once. Use `top` instead.
         def bounded: [T < _ToInt] (T x) -> void
                       ^ Overload type variable `T` is used only once. Use `_ToInt` instead.
         def alias_bounded: [T < array[E]] (?T x) -> void
                             ^ Overload type variable `T` is used only once. Use `array[E]` instead.
         def 日本語: [T] (key: T) -> void
-                  ^ Overload type variable `T` is used only once. Use `untyped` instead.
+                  ^ Overload type variable `T` is used only once. Use `top` instead.
         def some: [A, B < _ToS, C] (A, B, *C) -> A
                       ^ Overload type variable `B` is used only once. Use `_ToS` instead.
-                                ^ Overload type variable `C` is used only once. Use `untyped` instead.
+                                ^ Overload type variable `C` is used only once. Use `top` instead.
         def all: [A, B] (A, B) -> void
-                  ^ Overload type variable `A` is used only once. Use `untyped` instead.
-                     ^ Overload type variable `B` is used only once. Use `untyped` instead.
+                  ^ Overload type variable `A` is used only once. Use `top` instead.
+                     ^ Overload type variable `B` is used only once. Use `top` instead.
         def overloads: (Encoding x) -> void
                      | [T < _ToStr] (T x) -> void
                         ^ Overload type variable `T` is used only once. Use `_ToStr` instead.
@@ -64,12 +64,12 @@ RSpec.describe RuboCop::Cop::RBS::Lint::UnusedOverloadTypeParams, :config do
 
     expect_correction(<<~RBS)
       class Foo[E]
-        def free: (untyped x) -> void
+        def free: (top x) -> void
         def bounded: (_ToInt x) -> void
         def alias_bounded: (?array[E] x) -> void
-        def 日本語: (key: untyped) -> void
-        def some: [A] (A, _ToS, *untyped) -> A
-        def all: (untyped, untyped) -> void
+        def 日本語: (key: top) -> void
+        def some: [A] (A, _ToS, *top) -> A
+        def all: (top, top) -> void
         def overloads: (Encoding x) -> void
                      | (_ToStr x) -> void
       end
