@@ -13,21 +13,16 @@ module RuboCop
         # @example
         #   # bad
         #   def foo: [T] () -> void
-        #
-        #   # bad
-        #   def foo: [T] (T) -> void
-        #
-        #   # bad
-        #   def foo: [T < _ToInt] (T) -> void
+        #   def bar: [T] (T) -> void
+        #   def baz: [T < _ToInt] (T) -> void
         #
         #   # good
-        #   def foo: [T] (T) -> T
+        #   def foo: () -> void
+        #   def bar: (top) -> void
+        #   def baz: (_ToInt) -> void
         #
         #   # good
-        #   def foo: (top) -> void
-        #
-        #   # good
-        #   def foo: (_ToInt) -> void
+        #   def qux: [T] (T) -> T
         #
         class UnusedOverloadTypeParams < RuboCop::RBS::CopBase
           include RuboCop::Cop::RBS::Mixin::UnusedOverloadTypeParams
